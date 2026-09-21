@@ -1,0 +1,11 @@
+{
+  "name": "pulsefit-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n eureka,gateway,auth,member,subscription,attendance -c blue,green,yellow,magenta,cyan,red \"cd eureka-server && mvnw.cmd spring-boot:run\" \"cd api-gateway && mvnw.cmd spring-boot:run\" \"cd auth-service && mvnw.cmd spring-boot:run\" \"cd member-service && mvnw.cmd spring-boot:run\" \"cd subscription-service && mvnw.cmd spring-boot:run\" \"cd attendance-service && mvnw.cmd spring-boot:run\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
