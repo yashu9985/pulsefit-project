@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Overview | PulseFit</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="workspace">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-content">
+        <section class="welcome-banner reveal">
+          <div><span class="overline overline-light">YOUR CLUB, AT A GLANCE</span><h1>Good to see you<span class="brand-period">.</span></h1><p>Here’s what’s happening across your club today.</p></div>
+          <a class="button button-light" href="attendance.html">View attendance <span aria-hidden="true">→</span></a>
+          <div class="banner-orbit banner-orbit-one"></div><div class="banner-orbit banner-orbit-two"></div>
+        </section>
+        <section class="stats-grid" aria-label="Club performance">
+          <article class="stat-card reveal"><div class="stat-card-top"><span class="stat-icon stat-icon-green"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="stat-trend">Club community</span></div><strong class="stat-value" id="memberCount">—</strong><span class="stat-label">Total members</span></article>
+          <article class="stat-card reveal"><div class="stat-card-top"><span class="stat-icon stat-icon-blue"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/></svg></span><span class="stat-trend">Plan health</span></div><strong class="stat-value" id="activeCount">—</strong><span class="stat-label">Active memberships</span></article>
+          <article class="stat-card reveal"><div class="stat-card-top"><span class="stat-icon stat-icon-amber"><svg viewBox="0 0 24 24"><path d="M8 3v3m8-3v3M4 9h16"/><rect x="4" y="5" width="16" height="16" rx="2"/><path d="m9 14 2 2 4-4"/></svg></span><span class="stat-trend">All time</span></div><strong class="stat-value" id="attendanceCount">—</strong><span class="stat-label">Visits recorded</span></article>
+          <article class="stat-card reveal"><div class="stat-card-top"><span class="stat-icon stat-icon-lilac"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="stat-trend">Today</span></div><strong class="stat-value" id="todayCount">—</strong><span class="stat-label">Member check-ins</span></article>
+        </section>
+        <section class="dashboard-grid">
+          <article class="panel chart-panel reveal">
+            <div class="panel-heading"><div><span class="overline">FACILITY USAGE</span><h2>Attendance trends</h2><p class="panel-description">Daily visits over the last 7 days</p></div><a class="text-link" href="attendance.html">Full report <span>→</span></a></div>
+            <div class="chart-summary"><strong id="weekTotal">—</strong><span>visits this week</span></div>
+            <div class="chart-container chart-container-compact"><canvas id="attendanceChart" role="img" aria-label="Attendance visits over the last seven days"></canvas><p class="chart-empty" id="chartEmpty">Attendance data will appear here once visits are recorded.</p></div>
+          </article>
+          <article class="panel reveal">
+            <div class="panel-heading"><div><span class="overline">MEMBERSHIP HEALTH</span><h2>Plans to watch</h2><p class="panel-description">Memberships nearest to expiry</p></div></div>
+            <div class="list-stack" id="expiringList"><div class="empty-state">Loading memberships…</div></div>
+            <a class="panel-footer-link" href="subscriptions.html">Manage subscriptions <span>→</span></a>
+          </article>
+        </section>
+        <section class="panel reveal">
+          <div class="panel-heading"><div><span class="overline">LATEST ACTIVITY</span><h2>Recent check-ins</h2><p class="panel-description">The latest visits logged at your club</p></div><a class="text-link" href="attendance.html">All attendance <span>→</span></a></div>
+          <div class="table-wrap"><table><thead><tr><th>Member</th><th>Member ID</th><th>Visit time</th><th>Activity</th></tr></thead><tbody id="recentAttendance"><tr><td class="empty-cell" colspan="4">Loading attendance…</td></tr></tbody></table></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>

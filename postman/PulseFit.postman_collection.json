@@ -1,0 +1,251 @@
+{
+  "info": {
+    "_postman_id": "774fe43e-bb46-4a13-9d1e-2d0d07f5ebbb",
+    "name": "PulseFit Health Club API",
+    "description": "Requests for the PulseFit auth, member, subscription, and attendance services. Start the backend services before sending requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.token) {",
+                  "        pm.environment.set('authToken', response.token);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{authUrl}}/login",
+            "description": "Demo users are defined in the auth service. A successful response saves its token as authToken."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "List members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{memberUrl}}/members"
+          }
+        },
+        {
+          "name": "Create member",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.id !== undefined) {",
+                  "        pm.environment.set('memberId', response.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex.morgan@example.com\",\n  \"phone\": \"555-0101\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{memberUrl}}/members",
+            "description": "Saves the returned member ID into the memberId environment variable."
+          }
+        },
+        {
+          "name": "Get member by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{memberUrl}}/members/{{memberId}}"
+          }
+        },
+        {
+          "name": "Update member",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex.updated@example.com\",\n  \"phone\": \"555-0102\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{memberUrl}}/members/{{memberId}}"
+          }
+        },
+        {
+          "name": "Delete member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{memberUrl}}/members/{{memberId}}",
+            "description": "Optional cleanup. Run this after any attendance check-in for this member."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "List subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{subscriptionUrl}}/subscriptions"
+          }
+        },
+        {
+          "name": "Create subscription",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.id !== undefined) {",
+                  "        pm.environment.set('subscriptionId', response.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberId\": {{memberId}},\n  \"planType\": \"MONTHLY\",\n  \"expiryDate\": \"2027-01-26\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{subscriptionUrl}}/subscriptions",
+            "description": "Create a member first. The service supplies startDate when it is omitted. Saves the returned subscription ID."
+          }
+        },
+        {
+          "name": "Get subscription by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{subscriptionUrl}}/subscriptions/{{subscriptionId}}"
+          }
+        },
+        {
+          "name": "Check subscription status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{subscriptionUrl}}/subscriptions/{{subscriptionId}}/status"
+          }
+        },
+        {
+          "name": "Renew subscription",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{subscriptionUrl}}/subscriptions/{{subscriptionId}}/renew?months=1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        {
+          "name": "Check in member",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{attendanceUrl}}/attendance/checkin/{{memberId}}",
+            "description": "Create the member first. Attendance calls the member service to confirm that the member exists."
+          }
+        },
+        {
+          "name": "List all attendance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{attendanceUrl}}/attendance"
+          }
+        },
+        {
+          "name": "List attendance for member",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{attendanceUrl}}/attendance/member/{{memberId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

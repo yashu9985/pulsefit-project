@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7f6">
+  <title>Subscriptions | PulseFit</title><link rel="stylesheet" href="styles.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="subscriptions">
+  <div class="app-shell"><aside class="sidebar" id="sidebar"></aside><main class="workspace"><header class="topbar" id="topbar"></header>
+    <div class="page-content">
+      <section class="page-intro reveal"><div><span class="overline">MEMBERSHIP LIFECYCLE</span><h1>Subscriptions</h1><p>Set up membership plans and stay ahead of upcoming renewals.</p></div><div class="intro-count"><strong id="activeCount">—</strong><span>active memberships</span></div></section>
+      <section class="panel reveal">
+        <div class="panel-heading"><div><span class="overline">NEW MEMBERSHIP</span><h2>Create a subscription</h2><p class="panel-description">Choose a member, plan, and expiry date to get started.</p></div></div>
+        <form id="subscriptionForm" class="subscription-form">
+          <label class="form-field"><span>Member</span><select id="subscriptionMember" name="memberId" required><option value="">Choose a member</option></select></label>
+          <label class="form-field"><span>Plan type</span><select id="subscriptionPlan" name="planType" required><option value="MONTHLY">Monthly</option><option value="QUARTERLY">Quarterly</option><option value="ANNUAL">Annual</option></select></label>
+          <label class="form-field"><span>Expiry date</span><input id="subscriptionExpiry" name="expiryDate" type="date" required></label>
+          <button class="button button-primary" type="submit">Create plan <span aria-hidden="true">+</span></button>
+        </form><p class="form-message" id="subscriptionMessage" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel reveal">
+        <div class="panel-heading panel-heading-wrap"><div><span class="overline">PLAN OVERVIEW</span><h2>All subscriptions</h2><p class="panel-description">Monitor expiry dates and renew memberships when needed.</p></div><button class="button button-outline" id="refreshSubscriptions" type="button"><span aria-hidden="true">↻</span> Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Member</th><th>Plan</th><th>Start date</th><th>Expiry date</th><th>Status</th><th>Renew</th></tr></thead><tbody id="subscriptionsBody"><tr><td class="empty-cell" colspan="6">Loading subscriptions…</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </main></div><script src="app.js" defer></script>
+</body>
+</html>

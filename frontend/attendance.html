@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7f6">
+  <title>Attendance | PulseFit</title><link rel="stylesheet" href="styles.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="attendance">
+  <div class="app-shell"><aside class="sidebar" id="sidebar"></aside><main class="workspace"><header class="topbar" id="topbar"></header>
+    <div class="page-content">
+      <section class="page-intro reveal"><div><span class="overline">FACILITY ACTIVITY</span><h1>Attendance</h1><p>Track member visits and understand how your facilities are being used.</p></div><div class="intro-count"><strong id="todayCount">—</strong><span>visits today</span></div></section>
+      <section class="attendance-summary stats-grid">
+        <article class="stat-card reveal"><div class="stat-card-top"><span class="stat-icon stat-icon-green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="stat-trend">Last 7 days</span></div><strong class="stat-value" id="weekCount">—</strong><span class="stat-label">Member visits</span></article>
+        <article class="stat-card reveal"><div class="stat-card-top"><span class="stat-icon stat-icon-blue"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span><span class="stat-trend">Daily average</span></div><strong class="stat-value" id="dailyAverage">—</strong><span class="stat-label">Visits this week</span></article>
+        <article class="stat-card reveal"><div class="stat-card-top"><span class="stat-icon stat-icon-amber"><svg viewBox="0 0 24 24"><path d="M8 3v3m8-3v3M4 9h16"/><rect x="4" y="5" width="16" height="16" rx="2"/><path d="m9 14 2 2 4-4"/></svg></span><span class="stat-trend">All time</span></div><strong class="stat-value" id="attendanceCount">—</strong><span class="stat-label">Recorded check-ins</span></article>
+      </section>
+      <section class="panel reveal">
+        <div class="panel-heading"><div><span class="overline">FACILITY ACCESS</span><h2>Check in a member</h2><p class="panel-description">Record a visit when a member arrives at your club.</p></div></div>
+        <form id="checkinForm" class="checkin-form">
+          <label class="form-field"><span>Member</span><select id="checkinMember" name="memberId" required><option value="">Choose a member</option></select></label>
+          <button class="button button-primary" type="submit">Record check-in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="form-message" id="checkinMessage" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel chart-panel reveal">
+        <div class="panel-heading panel-heading-wrap"><div><span class="overline">VISIT ACTIVITY</span><h2>Attendance over time</h2><p class="panel-description">A daily view of how members are using your club.</p></div><label class="range-control"><span>Show</span><select id="chartRange" aria-label="Attendance chart range"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label></div>
+        <div class="chart-summary"><strong id="chartTotal">—</strong><span id="chartPeriod">visits in the last 7 days</span></div>
+        <div class="chart-container"><canvas id="attendanceChart" role="img" aria-label="Daily attendance visits chart"></canvas><p class="chart-empty" id="chartEmpty">Attendance data will appear here once visits are recorded.</p></div>
+      </section>
+      <section class="panel reveal">
+        <div class="panel-heading panel-heading-wrap"><div><span class="overline">VISIT LOG</span><h2>Recent check-ins</h2><p class="panel-description">The latest attendance events recorded by the club.</p></div><button class="button button-outline" id="refreshAttendance" type="button"><span aria-hidden="true">↻</span> Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Member</th><th>Member ID</th><th>Date</th><th>Check-in time</th></tr></thead><tbody id="attendanceBody"><tr><td class="empty-cell" colspan="4">Loading attendance…</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </main></div><script src="app.js" defer></script>
+</body>
+</html>

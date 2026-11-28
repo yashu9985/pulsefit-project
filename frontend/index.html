@@ -1,147 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>PulseFit Dashboard</title>
-<style>
-  body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 20px; background: #f5f5f5; }
-  h1 { color: #2c3e50; }
-  section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-  h2 { margin-top: 0; color: #34495e; font-size: 18px; }
-  input { padding: 8px; margin: 4px 4px 4px 0; border: 1px solid #ccc; border-radius: 4px; }
-  button { padding: 8px 16px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; }
-  button:hover { background: #2980b9; }
-  .result { margin-top: 10px; padding: 10px; background: #ecf0f1; border-radius: 4px; font-family: monospace; font-size: 13px; white-space: pre-wrap; }
-  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-  th, td { text-align: left; padding: 6px; border-bottom: 1px solid #ddd; font-size: 14px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Sign in | PulseFit</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="login-page">
+  <main class="login-layout">
+    <section class="login-story" aria-label="PulseFit membership platform">
+      <a class="brand brand-light" href="index.html">
+        <span class="brand-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+        <span>pulsefit<span class="brand-period">.</span></span>
+      </a>
+      <div class="story-copy">
+        <div class="story-kicker"><span class="pulse-dot"></span> CLUB OPERATIONS, IN SYNC</div>
+        <h1>Make every visit<br>count<span class="brand-period">.</span></h1>
+        <p>One place to care for your members, keep plans on track, and understand how your clubs are being used.</p>
+        <div class="story-metrics">
+          <div><strong>Members</strong><span>Profiles in one place</span></div>
+          <div><strong>Memberships</strong><span>Plans at a glance</span></div>
+          <div><strong>Attendance</strong><span>Visits over time</span></div>
+        </div>
+      </div>
+      <div class="story-decoration story-decoration-one"></div>
+      <div class="story-decoration story-decoration-two"></div>
+      <div class="story-footer">PULSEFIT HEALTH CLUBS <span>•</span> MEMBERSHIP MANAGEMENT</div>
+    </section>
 
-<h1>PulseFit Health Club Dashboard</h1>
-
-<section>
-  <h2>1. Login</h2>
-  <input id="loginUsername" placeholder="username" value="admin">
-  <input id="loginPassword" placeholder="password" type="password" value="admin123">
-  <button onclick="login()">Login</button>
-  <div class="result" id="loginResult"></div>
-</section>
-
-<section>
-  <h2>2. Members</h2>
-  <input id="memberName" placeholder="Name">
-  <input id="memberEmail" placeholder="Email">
-  <input id="memberPhone" placeholder="Phone">
-  <button onclick="addMember()">Add Member</button>
-  <button onclick="loadMembers()">Refresh List</button>
-  <table id="membersTable">
-    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th></tr></thead>
-    <tbody></tbody>
-  </table>
-</section>
-
-<section>
-  <h2>3. Subscription</h2>
-  <input id="subMemberId" placeholder="Member ID" type="number">
-  <input id="subPlanType" placeholder="Plan (e.g. MONTHLY)">
-  <input id="subExpiry" placeholder="Expiry (YYYY-MM-DD)">
-  <button onclick="addSubscription()">Create Subscription</button>
-  <div class="result" id="subResult"></div>
-</section>
-
-<section>
-  <h2>4. Attendance Check-In</h2>
-  <input id="checkinMemberId" placeholder="Member ID" type="number">
-  <button onclick="checkIn()">Check In</button>
-  <div class="result" id="checkinResult"></div>
-  <button onclick="loadAttendance()">Refresh Attendance Log</button>
-  <table id="attendanceTable">
-    <thead><tr><th>ID</th><th>Member ID</th><th>Check-in Time</th></tr></thead>
-    <tbody></tbody>
-  </table>
-</section>
-
-<script>
-const AUTH_URL = "http://localhost:8081";
-const MEMBER_URL = "http://localhost:8082";
-const SUB_URL = "http://localhost:8083";
-const ATT_URL = "http://localhost:8084";
-
-async function login() {
-  const username = document.getElementById('loginUsername').value;
-  const password = document.getElementById('loginPassword').value;
-  try {
-    const res = await fetch(`${AUTH_URL}/login`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({username, password})
-    });
-    const data = await res.json();
-    document.getElementById('loginResult').textContent = JSON.stringify(data, null, 2);
-  } catch (e) {
-    document.getElementById('loginResult').textContent = "Error: " + e.message;
-  }
-}
-
-async function addMember() {
-  const name = document.getElementById('memberName').value;
-  const email = document.getElementById('memberEmail').value;
-  const phone = document.getElementById('memberPhone').value;
-  await fetch(`${MEMBER_URL}/members`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({name, email, phone})
-  });
-  loadMembers();
-}
-
-async function loadMembers() {
-  const res = await fetch(`${MEMBER_URL}/members`);
-  const members = await res.json();
-  const tbody = document.querySelector('#membersTable tbody');
-  tbody.innerHTML = members.map(m => `<tr><td>${m.id}</td><td>${m.name}</td><td>${m.email}</td><td>${m.phone}</td></tr>`).join('');
-}
-
-async function addSubscription() {
-  const memberId = document.getElementById('subMemberId').value;
-  const planType = document.getElementById('subPlanType').value;
-  const expiryDate = document.getElementById('subExpiry').value;
-  try {
-    const res = await fetch(`${SUB_URL}/subscriptions`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({memberId: Number(memberId), planType, expiryDate})
-    });
-    const data = await res.json();
-    document.getElementById('subResult').textContent = JSON.stringify(data, null, 2);
-  } catch (e) {
-    document.getElementById('subResult').textContent = "Error: " + e.message;
-  }
-}
-
-async function checkIn() {
-  const memberId = document.getElementById('checkinMemberId').value;
-  try {
-    const res = await fetch(`${ATT_URL}/attendance/checkin/${memberId}`, { method: 'POST' });
-    const data = await res.json();
-    document.getElementById('checkinResult').textContent = JSON.stringify(data, null, 2);
-    loadAttendance();
-  } catch (e) {
-    document.getElementById('checkinResult').textContent = "Error: " + e.message;
-  }
-}
-
-async function loadAttendance() {
-  const res = await fetch(`${ATT_URL}/attendance`);
-  const records = await res.json();
-  const tbody = document.querySelector('#attendanceTable tbody');
-  tbody.innerHTML = records.map(r => `<tr><td>${r.id}</td><td>${r.memberId}</td><td>${r.checkInTime}</td></tr>`).join('');
-}
-
-loadMembers();
-loadAttendance();
-</script>
-
+    <section class="login-side">
+      <div class="login-card">
+        <div class="login-mobile-brand brand">
+          <span class="brand-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+          <span>pulsefit<span class="brand-period">.</span></span>
+        </div>
+        <div class="login-heading">
+          <span class="overline">WELCOME BACK</span>
+          <h2>Sign in to your club</h2>
+          <p>Use your PulseFit staff account to continue.</p>
+        </div>
+        <form id="loginForm" class="login-form">
+          <label class="form-field"><span>Username</span><input id="username" name="username" autocomplete="username" placeholder="Enter your username" required></label>
+          <label class="form-field"><span>Password</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+          <div class="login-options"><label class="remember-option"><input id="rememberMe" type="checkbox"> <span>Remember this device</span></label><span class="muted-small">Secure staff access</span></div>
+          <button class="button button-primary login-submit" type="submit"><span>Sign in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+          <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+        </form>
+        <div class="login-divider"><span>NEED AN ACCOUNT?</span></div>
+        <p class="account-note">Self-service sign-up isn’t available yet. Ask your club administrator to set up your staff access.</p>
+        <details class="demo-access">
+          <summary>Local demo access</summary>
+          <p>Use the backend demo account <code>admin</code> / <code>admin123</code>.</p>
+        </details>
+      </div>
+      <footer class="login-legal">© <span id="currentYear"></span> PulseFit Health Clubs <span>·</span> Built for better club experiences</footer>
+    </section>
+  </main>
+  <script src="login.js" defer></script>
 </body>
 </html>

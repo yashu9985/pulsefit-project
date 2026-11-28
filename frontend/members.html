@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7f6">
+  <title>Members | PulseFit</title><link rel="stylesheet" href="styles.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="members">
+  <div class="app-shell"><aside class="sidebar" id="sidebar"></aside><main class="workspace"><header class="topbar" id="topbar"></header>
+    <div class="page-content">
+      <section class="page-intro reveal"><div><span class="overline">MEMBER DIRECTORY</span><h1>Members</h1><p>Manage your club community and keep member details up to date.</p></div><div class="intro-count"><strong id="memberCount">—</strong><span>registered members</span></div></section>
+      <section class="panel reveal">
+        <div class="panel-heading"><div><span class="overline">MEMBER PROFILE</span><h2>Add a member</h2><p class="panel-description">Create a profile for a new club member.</p></div></div>
+        <form id="memberForm" class="inline-form">
+          <label class="form-field"><span>Full name</span><input id="memberName" name="name" autocomplete="name" placeholder="e.g. Alex Morgan" required></label>
+          <label class="form-field"><span>Email address</span><input id="memberEmail" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required></label>
+          <label class="form-field"><span>Phone number</span><input id="memberPhone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 0100"></label>
+          <button class="button button-primary" type="submit">Add member <span aria-hidden="true">+</span></button>
+        </form><p class="form-message" id="memberMessage" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel reveal">
+        <div class="panel-heading panel-heading-wrap"><div><span class="overline">ALL MEMBERS</span><h2>Member directory</h2><p class="panel-description">Member contact details and profile IDs.</p></div><button class="button button-outline" id="refreshMembers" type="button"><span aria-hidden="true">↻</span> Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Member</th><th>Email address</th><th>Phone</th><th>Member ID</th></tr></thead><tbody id="membersBody"><tr><td class="empty-cell" colspan="4">Loading members…</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </main></div><script src="app.js" defer></script>
+</body>
+</html>
